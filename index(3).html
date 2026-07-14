@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* استایل محیط کاملاً سفید و مینیمال */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #ffffff;
+            font-family: sans-serif;
+        }
+
+        /* چیدمان لوگو در بالای صفحه */
+        .logo-container {
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .logo-container img {
+            max-width: 150px; /* اندازه لوگو را از اینجا تنظیم کنید */
+            height: auto;
+        }
+
+        /* کانتینر اصلی QR */
+        #qrcode-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        #qrcode {
+            padding: 10px;
+            background: #fff;
+        }
+
+        /* ورودی متن - بسیار مینیمال و بدون حاشیه اضافی */
+        #text-input {
+            border: none;
+            border-bottom: 1px solid #eee;
+            outline: none;
+            width: 250px;
+            text-align: center;
+            padding: 10px;
+            font-size: 16px;
+            transition: border-bottom 0.3s;
+        }
+
+        #text-input:focus {
+            border-bottom: 1px solid #000;
+        }
+
+        /* مخفی کردن سایر عناصر در صورت نیاز */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- لوگو در بالای صفحه -->
+    <div class="logo-container">
+        <img src="https://cdn.imgurl.ir/uploads/b40997_c80f94a1-c896-4486-b700-017958db3358.png" alt="Logo">
+    </div>
+
+    <!-- بخش تولید QR کد -->
+    <div id="qrcode-container">
+        <div id="qrcode"></div>
+        <input type="text" id="text-input" placeholder="متن یا لینک را اینجا وارد کنید..." autocomplete="off">
+    </div>
+
+    <script>
+        const qrcodeElement = document.getElementById("qrcode");
+        const textInput = document.getElementById("text-input");
+
+        // مقداردهی اولیه QR Code
+        const qrcode = new QRCode(qrcodeElement, {
+            text: "https://",
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        // تابع آپدیت لحظه‌ای (Real-time)
+        textInput.addEventListener("input", (e) => {
+            const value = e.target.value;
+            if (value.trim() !== "") {
+                qrcode.makeCode(value);
+            } else {
+                // اگر خالی بود، به یک مقدار پیش‌فرض برگردد یا پاک شود
+                qrcode.makeCode("");
+            }
+        });
+    </script>
+</body>
+</html>
